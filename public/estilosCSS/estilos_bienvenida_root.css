@@ -1,0 +1,564 @@
+:root {
+  --verde-bosque: #ffa43a ;
+  --amarillo-mostaza: #eab308;
+  --texto-oscuro: #1e293b;
+  --gris-claro: #f1f5f9;
+  --blanco: #000000;
+  --border-tarjetas: #000000;
+}
+
+.bg-verde-bosque {
+  background-color: var(--verde-bosque) !important;
+}
+
+.bg-gris-claro {
+  background-color: var(--gris-claro) !important;
+}
+
+.btn-mostaza {
+  background-color: var(--amarillo-mostaza);
+  color: var(--texto-oscuro);
+  border-color: var(--amarillo-mostaza);
+}
+
+.btn-mostaza:hover {
+  background-color: #ca8a04; /* Versión más oscura para hover */
+  border-color: #ca8a04;
+  color: var(--texto-oscuro);
+}
+
+.text-blanco {
+  color: var(--blanco) !important;
+}
+
+.borde-verde-superior {
+  border: 4px solid var(--border-tarjetas);
+}
+
+.borde-verde {
+  border: 4px solid var(--verde-bosque);
+}
+
+
+.card-perfil {
+  transition: transform 0.3s;
+}
+
+.card-perfil:hover {
+  transform: translateY(-5px);
+}
+
+.section-title {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background-color: var(--amarillo-mostaza);
+}
+
+
+
+/* ===== Fondo oscuro al abrir modal ===== */
+.modal-perfil::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+/* ===== Modal general ===== */
+.modal-perfil {
+    border: none;
+    border-radius: 18px;
+    padding: 0;
+    width: 850px; /* más ancho */
+    max-width: 95%;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+    background-color: #fff;
+    animation: aparecer 0.3s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 90vh;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== Contenido interno ===== */
+.contenido-modal {
+    padding: 35px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ===== Encabezado ===== */
+.titulo-modal {
+    color: #f57c00;
+    text-align: center;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+/* ===== Botón de cerrar ===== */
+.boton-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    color: #f57c00;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.boton-cerrar:hover {
+    transform: scale(1.2);
+}
+
+/* ===== Layout general del perfil ===== */
+.layout-perfil {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* foto a la izquierda, campos a la derecha */
+    gap: 25px;
+    align-items: start;
+}
+
+/* ===== Foto ===== */
+.seccion-foto {
+    text-align: center;
+}
+
+.foto-perfil {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f57c00;
+    background-color: #fff3e0;
+}
+
+.input-foto {
+    display: block;
+    margin: 15px auto 0 auto;
+}
+
+/* ===== Campos del perfil ===== */
+.seccion-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* dos columnas de campos */
+    gap: 18px 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #f57c00;
+    font-size: 0.95rem;
+}
+
+.campo input,
+.campo textarea {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    border-color: #f57c00;
+    box-shadow: 0 0 4px rgba(245, 124, 0, 0.4);
+}
+
+/* ===== Botón guardar ===== */
+.acciones {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.boton-guardar {
+    background-color: #f57c00;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.25s, transform 0.15s;
+}
+
+.boton-guardar:hover {
+    background-color: #e06d00;
+    transform: scale(1.03);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+    .modal-perfil {
+        width: 95%;
+    }
+
+    .layout-perfil {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/*Estilos para el mapa*/
+:root {
+    --color-primario: #eb8825;
+    --color-exito: #5078e4;
+    --color-informacion: #0ea5e9;
+    --sombra-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --sombra-md: 0 4px 6px rgba(0,0,0,0.1);
+    --sombra-lg: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+/* Mapa */
+#map {
+    height: 385px;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--sombra-md);
+    cursor: crosshair;
+    position: relative;
+    z-index: 1;
+}
+
+#map1 {
+    height: 385px;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: var(--sombra-md);
+    cursor: crosshair;
+    position: relative;
+    z-index: 1;
+}
+
+/* Minimapa */
+.leaflet-control-minimap {
+    border: 3px solid rgba(255,255,255,0.9) !important;
+    box-shadow: var(--sombra-md) !important;
+    border-radius: 8px !important;
+}
+
+.leaflet-control-minimap a {
+    background-color: rgba(255,255,255,0.9) !important;
+    border-radius: 4px !important;
+}
+
+/* Panel informativo */
+.panel-informacion {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: var(--sombra-md);
+    z-index: 1000;
+    min-width: 200px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.panel-informacion .etiqueta {
+    font-size: 0.75rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.panel-informacion .valor {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* Tarjeta del mapa */
+.tarjeta-mapa {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--sombra-sm);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.tarjeta-mapa-encabezado {
+    background: linear-gradient(135deg, var(--color-primario), #1e40af);
+    color: white;
+    padding: 1rem 1.5rem;
+}
+
+.tarjeta-mapa-encabezado h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.tarjeta-mapa-encabezado p {
+    margin: 0.25rem 0 0 0;
+    opacity: 0.9;
+    font-size: 0.875rem;
+}
+
+/* Tarjeta formulario */
+.tarjeta-formulario {
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--sombra-sm);
+    border: 1px solid #e2e8f0;
+    position: sticky;
+    top: 20px;
+}
+
+.tarjeta-formulario-encabezado {
+    background: linear-gradient(135deg, var(--color-exito), #059669);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px 12px 0 0;
+}
+
+.tarjeta-formulario-encabezado h5 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.tarjeta-formulario-cuerpo {
+    padding: 1.5rem;
+}
+
+/* Botón ubicación */
+.btn-ubicacion {
+    background: linear-gradient(135deg, var(--color-informacion), #0284c7);
+    border: none;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra-sm);
+    margin-bottom: 1rem;
+}
+
+.btn-ubicacion:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+}
+
+
+
+
+/* Botón guardar */
+.btn-guardar {
+    background: linear-gradient(135deg, var(--color-exito), #059669);
+    border: none;
+    color: white;
+    padding: 0.875rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--sombra-sm);
+}
+
+.btn-guardar:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* Inputs */
+.form-label {
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.form-control, .form-select {
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.625rem 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-control:read-only {
+    background-color: #f8fafc;
+    color: #64748b;
+}
+
+.form-control-color {
+    height: 45px;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+}
+
+/* Control de rango */
+.control-rango {
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+}
+
+.control-rango-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.control-rango-encabezado span {
+    font-weight: 600;
+    color: #475569;
+}
+
+.control-rango-valor {
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--color-primario);
+    box-shadow: var(--sombra-sm);
+}
+
+.form-range {
+    height: 8px;
+    border-radius: 4px;
+}
+
+.form-range::-webkit-slider-thumb,
+.form-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--color-primario);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--sombra-sm);
+}
+
+/* Checkbox */
+.form-check-input:checked {
+    background-color: var(--color-exito);
+    border-color: var(--color-exito);
+}
+
+.form-check-label {
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Capa de carga */
+.capa-cargando {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    border-radius: 12px;
+}
+
+.cargador {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #e2e8f0;
+    border-top-color: var(--color-primario);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .contenedor-principal {
+        padding: 1rem;
+    }
+
+    #map {
+        height: 400px;
+    }
+
+    .tarjeta-formulario {
+        position: relative;
+        top: 0;
+        margin-top: 1.5rem;
+    }
+
+    .panel-informacion {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        min-width: 150px;
+    }
+
+    .panel-informacion .valor {
+        font-size: 1rem;
+    }
+}
+
+/* Popup de Leaflet */
+.leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    box-shadow: var(--sombra-md);
+}
+
+.leaflet-popup-content {
+    margin: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+
+
+
+
+
+/*Estilos para notificaciones modal*/

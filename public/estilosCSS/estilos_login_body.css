@@ -1,0 +1,23 @@
+/* Estilos para la vista de login (body/form) - temática Chambea Pe */
+:root {
+  --verde-bosque: #ffa43a;
+  --amarillo-mostaza: #eab308;
+  --texto-oscuro: #1e293b;
+  --gris-claro: #f1f5f9;
+  --blanco: #000000;
+}
+
+body {
+  background-color: var(--gris-claro);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.card-header.bg-verde-bosque {
+  background-color: var(--verde-bosque) !important;
+}
+
+.btn-mostaza {
+  background-color: var(--amarillo-mostaza);
+  color: var(--texto-oscuro);
+  border: none;
+}

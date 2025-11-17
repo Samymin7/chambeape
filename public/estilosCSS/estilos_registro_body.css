@@ -1,0 +1,30 @@
+/* Estilos para la vista de registro (solo body/form) - temática acorde a bienvenida */
+
+/* Importa variables desde el root de bienvenida si se usa; si no, definimos colores base */
+:root {
+  --verde-bosque: #ffa43a;
+  --amarillo-mostaza: #eab308;
+  --texto-oscuro: #1e293b;
+  --gris-claro: #f1f5f9;
+  --blanco: #000000;
+}
+
+body {
+  background-color: var(--gris-claro);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: var(--texto-oscuro);
+}
+
+.card-header.bg-verde-bosque {
+  background-color: var(--verde-bosque) !important;
+}
+
+.btn-mostaza {
+  background-color: var(--amarillo-mostaza);
+  color: var(--texto-oscuro);
+  border: none;
+}
+
+.form-label {
+  font-weight: 600;
+}
